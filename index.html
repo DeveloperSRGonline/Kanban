@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Kanban Board</title>
+</head>
+
+<body>
+    <main>
+        <nav>
+            <div class="left">
+                <h1>Kanban</h1>
+            </div>
+            <div class="right">
+                <button class="toggle-modal">New Task</button>
+            </div>
+        </nav>
+        <section class="board">
+            <div id="todo" class="task-column">
+                <div id="todo-head" class="heading">
+                    <div class="left">To Do</div>
+                    <div class="right">Count: 0</div>
+                </div>
+                <div class="tasks">
+
+                </div>
+            </div>
+            <div id="in-progress" class="task-column">
+                <div id="in-progress-head" class="heading">
+                    <div class="left">In Progress</div>
+                    <div class="right">Count: 0</div>
+                </div>
+                <div class="tasks">
+
+                </div>
+            </div>
+            <div id="done" class="task-column">
+                <div id="done-head" class="heading">
+                    <div class="left">Done</div>
+                    <div class="right">Count: 0</div>
+                </div>
+                <div class="tasks">
+
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="modal add-new-task-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Task</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+
+            <form id="addTaskForm">
+                <div class="form-group">
+                    <label for="taskTitle">Task Name</label>
+                    <input id="taskTitle" type="text" placeholder="Task Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDescription">Task Description</label>
+                    <textarea id="taskDescription" rows="4" placeholder="Task Description"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-submit">Add Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

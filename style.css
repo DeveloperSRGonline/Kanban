@@ -1,0 +1,541 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* custom variables */
+:root {
+    --bg-color: #111;
+    --bg-button: #1a1a1aec;
+    --primary-text-color: #f5f5f5;
+    --bg-delete: #ac4532;
+    --bg-update: #929200;
+
+    /* color code as priority */
+    --text-red: #ff6347;
+    --text-yellow: #ffee00;
+    --text-green: #00ff2fe9;
+
+    /* padding variables */
+    --nav-padding: 15px 30px;
+    --section-padding: 10px 30px;
+    --padding-s: 5px;
+    --padding-m: 10px;
+    --padding-l: 15px;
+    --padding-xl: 20px;
+    --padding-2xl: 25px;
+
+    /* border radius variables */
+    --border-radius-s: 5px;
+    --border-radius-m: 10px;
+    --border-radius-l: 15px;
+    --border-radius-xl: 20px;
+    --border-radius-2xl: 25px;
+
+    /* task variables */
+    --bg-task: #2a2a2a;
+    --task-border: #676767;
+    --border-gray: #8b8b8b;
+
+
+    /* hover variables */
+    --hover-color: #929200;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--primary-text-color);
+    overflow: hidden;
+    background-image: url(https://img.freepik.com/premium-vector/spotlight-shines-bright-llight-from-lamp-spotlight-stage-lighting-spotlight-scene-stage_476325-2593.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+main {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+}
+
+nav {
+    padding: var(--nav-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav .left h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(to left, var(--hover-color), var(--primary-text-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav button {
+    background-color: var(--bg-button);
+    border: none;
+    outline: none;
+    color: var(--primary-text-color);
+    padding: var(--padding-m) var(--padding-l);
+    cursor: pointer;
+    border-radius: var(--border-radius-m);
+    border: 1px solid var(--primary-text-color);
+}
+
+section {
+    padding: var(--section-padding);
+    display: flex;
+    justify-content: space-between;
+    /* background-color: orange; */
+    /* grab the remaining space */
+    flex: 1;
+    gap: var(--padding-s);
+}
+
+section .task-column {
+    /* background-color: greenyellow; */
+    flex-grow: 1;
+    width: 100%;
+    background-color: var(--bg-button);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    padding: var(--padding-m);
+    border-radius: var(--border-radius-m);
+    transition: all 0.3s ease-in-out;
+    overflow: hidden;
+    border: 1px solid var(--hover-color);
+}
+
+section .task-column .heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--padding-m);
+    border-bottom: 1px solid var(--border-gray);
+}
+
+#todo-head {
+    color: var(--text-red)
+}
+
+#in-progress-head {
+    color: var(--text-yellow)
+}
+
+#done-head {
+    color: var(--text-green)
+}
+
+section .task-column .task {
+    background-color: var(--bg-task);
+    padding: var(--padding-m);
+    border-radius: var(--border-radius-m);
+    flex-direction: column;
+    padding: var(--padding-m);
+    gap: var(--padding-m);
+    border: 1px solid var(--task-border);
+}
+
+section .task-column .task .actions {
+    margin-top: var(--padding-m);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tasks {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    scrollbar-width: thin;
+    scrollbar-color: var(--hover-color) var(--bg-button);
+    scroll-behavior: smooth;
+}
+
+section .task-column .task .actions .update,
+.delete {
+    align-self: center;
+    cursor: pointer;
+    padding: var(--padding-s);
+    border-radius: var(--border-radius-m);
+    border: none;
+    outline: none;
+}
+
+.task {
+    cursor: grab;
+}
+
+.update {
+    background-color: var(--hover-color);
+    color: var(--primary-text-color);
+}
+
+.delete {
+    background-color: var(--bg-delete);
+    color: var(--primary-text-color);
+}
+
+section .task-column.hover-over {
+    border: 1px dashed var(--primary-text-color);
+    scale: 1.05;
+}
+
+/* ===== Modal ===== */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.12);
+    /* overlay */
+    display: none;
+    /* hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: var(--padding-m);
+    backdrop-filter: blur(5px);
+}
+
+/* when you want to show it, add .active via JS */
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--bg-button);
+    padding: var(--padding-xl);
+    border-radius: var(--border-radius-m);
+    width: 90%;
+    max-width: 350px;
+    max-height: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    overflow-y: auto;
+    color: var(--primary-text-color);
+    border: 1px solid var(--border-gray);
+    box-shadow: 0 0 10px var(--hover-color);
+}
+
+/* header with title + close button */
+.modal-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--padding-m);
+}
+
+.modal-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--primary-text-color);
+}
+
+/* form layout */
+.modal-content form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+}
+
+.modal-content .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.modal-content label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+    padding: var(--padding-m);
+    border-radius: var(--border-radius-m);
+    outline: none;
+    background-color: var(--bg-task);
+    color: var(--primary-text-color);
+    resize: vertical;
+    border: none;
+}
+
+.modal-content input,
+.modal-content textarea {
+    caret-color: var(--hover-color);
+}
+
+
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus {
+    border: none;
+    outline: none;
+}
+
+/* actions */
+.modal-actions {
+    margin-top: var(--padding-m);
+    display: flex;
+    justify-content: center;
+}
+
+.modal-actions .btn-submit {
+    background-color: var(--hover-color);
+    color: var(--primary-text-color);
+    border: none;
+    outline: none;
+    padding: var(--padding-m) var(--padding-l);
+    border-radius: var(--border-radius-m);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* small screens */
+@media (max-width: 600px) {
+    .modal-content {
+        padding: var(--padding-l);
+    }
+}
+
+/* Custom Scrollbar */
+.task-column::-webkit-scrollbar {
+    width: 5px;
+}
+
+
+.tasks {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    scrollbar-width: thin;
+    scrollbar-color: var(--hover-color) var(--bg-button);
+    scroll-behavior: smooth;
+}
+
+section .task-column .task .actions .update,
+.delete {
+    align-self: center;
+    cursor: pointer;
+    padding: var(--padding-s);
+    border-radius: var(--border-radius-m);
+    border: none;
+    outline: none;
+}
+
+.task {
+    cursor: grab;
+}
+
+.update {
+    background-color: var(--hover-color);
+    color: var(--primary-text-color);
+}
+
+.delete {
+    background-color: var(--bg-delete);
+    color: var(--primary-text-color);
+}
+
+section .task-column.hover-over {
+    border: 1px dashed var(--primary-text-color);
+    scale: 1.05;
+}
+
+/* ===== Modal ===== */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.12);
+    /* overlay */
+    display: none;
+    /* hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: var(--padding-m);
+    backdrop-filter: blur(5px);
+}
+
+/* when you want to show it, add .active via JS */
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--bg-button);
+    padding: var(--padding-xl);
+    border-radius: var(--border-radius-m);
+    width: 90%;
+    max-width: 350px;
+    max-height: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    overflow-y: auto;
+    color: var(--primary-text-color);
+    border: 1px solid var(--border-gray);
+    box-shadow: 0 0 10px var(--hover-color);
+}
+
+/* header with title + close button */
+.modal-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--padding-m);
+}
+
+.modal-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--primary-text-color);
+}
+
+/* form layout */
+.modal-content form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+}
+
+.modal-content .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.modal-content label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+    padding: var(--padding-m);
+    border-radius: var(--border-radius-m);
+    outline: none;
+    background-color: var(--bg-task);
+    color: var(--primary-text-color);
+    resize: vertical;
+    border: none;
+}
+
+.modal-content input,
+.modal-content textarea {
+    caret-color: var(--hover-color);
+}
+
+
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus {
+    border: none;
+    outline: none;
+}
+
+/* actions */
+.modal-actions {
+    margin-top: var(--padding-m);
+    display: flex;
+    justify-content: center;
+}
+
+.modal-actions .btn-submit {
+    background-color: var(--hover-color);
+    color: var(--primary-text-color);
+    border: none;
+    outline: none;
+    padding: var(--padding-m) var(--padding-l);
+    border-radius: var(--border-radius-m);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* small screens */
+@media (max-width: 600px) {
+    .modal-content {
+        padding: var(--padding-l);
+    }
+}
+
+/* Custom Scrollbar */
+.task-column::-webkit-scrollbar {
+    width: 5px;
+}
+
+.task-column::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.task-column::-webkit-scrollbar-thumb {
+    background: var(--bg-task);
+    border-radius: var(--border-radius-s);
+}
+
+.task-column::-webkit-scrollbar-thumb:hover {
+    background: var(--hover-color);
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    section {
+        flex-direction: column;
+        gap: var(--padding-m);
+    }
+
+    section .task-column {
+        min-height: 200px;
+        /* Ensure columns have height when stacked */
+    }
+}
